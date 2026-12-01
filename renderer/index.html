@@ -9,13 +9,38 @@
   <body class="bg-zinc-950 text-zinc-100 h-screen flex flex-col font-sans">
     <header class="p-3 border-b border-zinc-800 flex justify-between text-sm">
       <span class="font-semibold">Pear Chat</span>
-      <span id="status" class="text-zinc-400">joining swarm…</span>
+      <span id="status" class="text-zinc-400">not in a room</span>
     </header>
-    <ul id="messages" class="flex-1 overflow-y-auto p-3 space-y-2 text-sm"></ul>
-    <form id="form" class="p-3 border-t border-zinc-800 flex gap-2">
-      <input id="input" class="flex-1 rounded bg-zinc-900 px-3 py-2 outline-none" placeholder="Type a message" autocomplete="off" />
-      <button class="rounded bg-emerald-600 px-4">Send</button>
-    </form>
+    <main id="lobby" class="flex-1 grid place-items-center p-6">
+      <section class="w-full space-y-4">
+        <div>
+          <h1 class="text-xl font-semibold">Start a private room</h1>
+          <p class="mt-1 text-sm text-zinc-400">Create an invite or paste one from a peer.</p>
+        </div>
+        <button id="create" class="w-full rounded bg-emerald-600 px-4 py-2 font-medium">Create room</button>
+        <div class="flex items-center gap-3 text-xs text-zinc-600">
+          <span class="h-px flex-1 bg-zinc-800"></span><span>or</span><span class="h-px flex-1 bg-zinc-800"></span>
+        </div>
+        <form id="join-form" class="space-y-2">
+          <input id="invite-input" class="w-full rounded bg-zinc-900 px-3 py-2 outline-none" placeholder="pear-chat://room/…" autocomplete="off" />
+          <button class="w-full rounded border border-zinc-700 px-4 py-2">Join invite</button>
+          <p id="join-error" class="hidden text-sm text-red-400"></p>
+        </form>
+      </section>
+    </main>
+    <main id="chat" class="hidden flex-1 min-h-0 flex-col">
+      <section class="border-b border-zinc-800 p-3">
+        <div class="flex gap-2">
+          <input id="invite" class="min-w-0 flex-1 rounded bg-zinc-900 px-3 py-2 text-xs text-zinc-400" readonly />
+          <button id="copy" class="rounded border border-zinc-700 px-3 text-sm">Copy invite</button>
+        </div>
+      </section>
+      <ul id="messages" class="flex-1 overflow-y-auto p-3 space-y-2 text-sm"></ul>
+      <form id="form" class="p-3 border-t border-zinc-800 flex gap-2">
+        <input id="input" class="flex-1 rounded bg-zinc-900 px-3 py-2 outline-none" placeholder="Type a message" autocomplete="off" />
+        <button class="rounded bg-emerald-600 px-4">Send</button>
+      </form>
+    </main>
     <script src="app.js"></script>
   </body>
 </html>
