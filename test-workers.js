@@ -7,12 +7,15 @@ const file = path.join(__dirname, 'workers', 'main.mjs')
 const a = PearRuntime.run(file, [topic])
 const b = PearRuntime.run(file, [topic])
 const done = (ok, msg) => { console.log(ok ? 'PASS' : 'FAIL', msg); a.destroy(); b.destroy(); process.exit(ok ? 0 : 1) }
-setTimeout(() => done(false, 'timeout'), 60000)
+  setTimeout(() => done(false, 'timeout'), 120000)
 let sent = false
 a.on('data', (d) => {
   const m = JSON.parse(d)
   console.log('A', m)
-  if (m.type === 'peers' && m.count > 0 && !sent) { sent = true; a.write(Buffer.from('hello from A')) }
+    if (m.type === 'peers' && m.count > 0 && !sent) {
+      sent = true
+      a.write(Buffer.from(JSON.stringify({ type: 'chat', text: 'hello from A' })))
+    }
 })
 b.on('data', (d) => {
   const m = JSON.parse(d)

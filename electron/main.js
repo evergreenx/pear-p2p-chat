@@ -32,10 +32,15 @@ function startRoom(win, topic) {
   return invite
 }
 
+function writeToWorker(payload) {
+  if (!worker) throw new Error('Join a room before sending')
+  worker.write(Buffer.from(JSON.stringify(payload)))
+}
+
 function createWindow() {
   const win = new BrowserWindow({
     width: 480,
-    height: 600,
+    height: 720,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -53,9 +58,16 @@ function createWindow() {
   })
 
   ipcMain.handle('chat:send', (_evt, text) => {
-    if (!worker) throw new Error('Join a room before sending')
     if (typeof text !== 'string' || text.length > 4000) throw new Error('Invalid message')
-    worker.write(Buffer.from(text))
+    writeToWorker({ type: 'chat', text })
+  })
+
+  ipcMain.handle('chat:signal', (_evt, signal) => {
+    const encoded = JSON.stringify(signal)
+    if (!signal || typeof signal !== 'object' || encoded.length > 100000) {
+      throw new Error('Invalid WebRTC signal')
+    }
+    writeToWorker({ type: 'signal', signal })
   })
 
   ipcMain.handle('chat:copy-invite', (_evt, invite) => {
